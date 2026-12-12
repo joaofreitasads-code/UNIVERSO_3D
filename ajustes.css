@@ -14,3 +14,7 @@ a.btn-acervo-verde:hover {
 a.btn-acervo-verde::after { /* brilho que passa, mais claro */
   background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .7), transparent) !important;
 }
+
+/* carrosseis sempre em movimento */
+.marquee-cards,.marquee-cards-reverse,.marquee{content-visibility:visible!important;contain:none!important;contain-intrinsic-size:none!important}
+.section-lazy{content-visibility:visible!important}
