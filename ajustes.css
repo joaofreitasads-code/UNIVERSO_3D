@@ -1,0 +1,16 @@
+/* Ajustes pontuais de cor */
+
+/* Botão "QUERO O ACERVO COMPLETO" (card VIP) em verde */
+a.btn-acervo-verde {
+  background-color: #00ff66 !important;
+  color: #000 !important;
+  border-color: #80ffb2 !important;
+  box-shadow: 0 0 35px rgba(0, 255, 102, .7) !important;
+}
+a.btn-acervo-verde:hover {
+  background-color: #2bff7e !important;
+  box-shadow: 0 0 50px rgba(0, 255, 102, 1) !important;
+}
+a.btn-acervo-verde::after { /* brilho que passa, mais claro */
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .7), transparent) !important;
+}

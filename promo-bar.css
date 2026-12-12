@@ -1,0 +1,34 @@
+/* Faixa promocional no topo. Para remover: apague o bloco <div id="promo-bar"> e a linha promo-bar.css do index.html */
+#promo-bar {
+  position: sticky; top: 0; z-index: 9990; overflow: hidden;
+  background: linear-gradient(90deg, #c40000, #ff1a1a 30%, #ff3b3b 50%, #ff1a1a 70%, #c40000);
+  color: #fff; border-bottom: 1px solid rgba(255,255,255,.28);
+  box-shadow: 0 6px 28px rgba(255,26,26,.45);
+}
+#promo-bar::after { /* brilho que passa */
+  content: ""; position: absolute; top: 0; bottom: 0; left: -30%; width: 22%; pointer-events: none;
+  background: linear-gradient(100deg, transparent, rgba(255,255,255,.38), transparent);
+  transform: skewX(-20deg); animation: promoSheen 5s ease-in-out infinite;
+}
+@keyframes promoSheen { 0% { left: -30%; } 60%, 100% { left: 130%; } }
+#promo-bar .promo-track {
+  display: flex; width: max-content; align-items: center; white-space: nowrap;
+  animation: promoScroll 26s linear infinite;
+}
+#promo-bar .promo-track span {
+  display: inline-flex; align-items: center; gap: 12px; padding: 9px 26px;
+  font-family: "Montserrat", "Inter", system-ui, sans-serif; font-weight: 900;
+  font-size: 13px; letter-spacing: .08em; text-transform: uppercase;
+  text-shadow: 0 1px 8px rgba(0,0,0,.35);
+}
+#promo-bar .promo-track b {
+  background: #fff; color: #d40000; padding: 2px 9px; border-radius: 6px; letter-spacing: .02em;
+  text-shadow: none; font-size: 14px;
+}
+@keyframes promoScroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@media (min-width: 768px) { #promo-bar .promo-track span { font-size: 15px; padding: 10px 34px; } #promo-bar .promo-track b { font-size: 16px; } }
+@media (prefers-reduced-motion: reduce) {
+  #promo-bar .promo-track { animation: none; width: 100%; justify-content: center; }
+  #promo-bar .promo-track span:nth-child(n+2) { display: none; }
+  #promo-bar::after { animation: none; display: none; }
+}
